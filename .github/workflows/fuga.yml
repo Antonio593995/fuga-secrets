@@ -11,4 +11,7 @@ jobs:
          - name: Tal cual
            run: 'echo "Secreto: $SECRETO"'
          - name: Transformado
-           run: echo "$SECRETO" | sed 's/./& /g'
+           run: |
+              TRANSFORMADO=$(echo "$SECRETO" | sed 's/./& /g')
+              echo "::add-mask::$TRANSFORMADO"
+              echo "Secreto transformado: $TRANSFORMADO"
